@@ -1,0 +1,49 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "client/package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "dist"
+      }
+    }
+  ],
+  "functions": {
+    "api/auth.js": {
+      "maxDuration": 30
+    },
+    "api/products.js": {
+      "maxDuration": 30
+    },
+    "api/cart.js": {
+      "maxDuration": 30
+    }
+  },
+  "buildCommand": "npm install && cd client && npm install && npm run build",
+  "outputDirectory": "client/dist",
+  "rewrites": [
+    {
+      "source": "/api/auth/(.*)",
+      "destination": "/api/auth"
+    },
+    {
+      "source": "/api/products/(.*)",
+      "destination": "/api/products"
+    },
+    {
+      "source": "/api/cart/(.*)",
+      "destination": "/api/cart"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "/api/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
+    }
+  ]
+}
